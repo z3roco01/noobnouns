@@ -16,14 +16,21 @@
 	"entrypoints": {
 		"main": [
 			"z3roco01.noobnouns.Noobnouns"
+		],
+		"client": [
+			"z3roco01.noobnouns.client.NoobnounsClient"
 		]
 	},
 	"mixins": [
-		"noobnouns.mixins.json"
+		"noobnouns.mixins.json",
+		{
+			"config": "noobnouns.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
 		"fabricloader": ">=0.18.4",
-		"minecraft": ">=26.1",
+		"minecraft": ">=26.3",
 		"java": ">=25",
 		"fabric-api": "*",
         "composed": ">=1.4.1"

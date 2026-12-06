@@ -12,6 +12,5 @@ public class PlayerListUtil {
         // create a packet to update their displayed named in the list to everyone
         ClientboundPlayerInfoUpdatePacket packet = new ClientboundPlayerInfoUpdatePacket(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_DISPLAY_NAME, player);
         Noobnouns.server.getPlayerList().broadcastAll(packet);
-
     }
 }

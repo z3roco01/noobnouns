@@ -11,7 +11,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import z3roco01.noobnouns.Noobnouns;
-import z3roco01.noobnouns.NounStore;
+import z3roco01.noobnouns.nouns.NounStore;
+import z3roco01.noobnouns.nouns.ServerNounStore;
 
 @Mixin(ServerPlayer.class)
 public abstract class ServerPlayerEntityMixin extends Player {
@@ -26,7 +27,7 @@ public abstract class ServerPlayerEntityMixin extends Player {
             return;
         }
 
-        String formattedName = NounStore.applyFormat(Noobnouns.CONFIG.playerListFormat, this);
+        String formattedName = Noobnouns.nounStore.applyFormat(NounStore.FormatType.PLAYER_LIST_FORMAT, (ServerPlayer)(Object)this);
         // add team colour
         Component decoratedName = PlayerTeam.formatNameForTeam(getTeam(), Component.literal(formattedName));
 
