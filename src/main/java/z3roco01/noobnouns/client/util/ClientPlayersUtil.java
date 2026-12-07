@@ -10,7 +10,7 @@ public class ClientPlayersUtil {
         String userName = "";
         if(NoobnounsClient.client.hasSingleplayerServer()) {
             userName = NoobnounsClient.client.getSingleplayerServer().getPlayerList().getPlayer(uuid).getGameProfile().name();
-        }else {
+        }else if(NoobnounsClient.client.isMultiplayerServer()){
             for(NameAndId nameAndId : NoobnounsClient.client.getCurrentServer().players.sample()) {
                 if(nameAndId.id().equals(uuid))
                     userName = nameAndId.name();

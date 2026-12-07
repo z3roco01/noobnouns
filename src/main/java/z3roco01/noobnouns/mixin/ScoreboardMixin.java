@@ -15,6 +15,9 @@ import z3roco01.noobnouns.util.PlayerListUtil;
 public abstract class ScoreboardMixin {
     @Inject(method = "addPlayerToTeam", at = @At("TAIL"))
     private void addScoreHolderToTeam(String player, PlayerTeam team, CallbackInfoReturnable<Boolean> cir) {
+        if(Noobnouns.server == null)
+            return;
+
         ServerPlayer serverPlayer = Noobnouns.server.getPlayerList().getPlayer(player);
 
         // cant do anything with a null player
