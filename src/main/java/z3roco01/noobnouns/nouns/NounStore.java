@@ -17,7 +17,7 @@ public abstract class NounStore {
      */
     protected Nouns getOrCreate(UUID player) {
         if(!nounMap.containsKey(player))
-            nounMap.put(player, new Nouns("", ""));
+            nounMap.put(player, new Nouns(getUsername(player), ""));
 
         return nounMap.get(player);
     }
@@ -68,8 +68,11 @@ public abstract class NounStore {
     public String getName(UUID player) {
         String name = getOrCreate(player).name;
         // if there name would be empty, return their accounts name
-        if(name.isBlank())
-            return getUsername(player);
+        if(name.isBlank()) {
+            String username = getUsername(player);
+            setName(player, username);
+            return username;
+        }
 
         return name;
     }

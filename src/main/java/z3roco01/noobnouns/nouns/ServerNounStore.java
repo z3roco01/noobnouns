@@ -38,9 +38,14 @@ public class ServerNounStore extends NounStore {
 
     @Override
     protected String getUsername(UUID player) {
-        ServerPlayer playerObj = Noobnouns.server.getPlayerList().getPlayer(player);
-        if(playerObj == null)
+        if(Noobnouns.server == null) {
             return "";
+        }
+
+        ServerPlayer playerObj = Noobnouns.server.getPlayerList().getPlayer(player);
+        if(playerObj == null) {
+            return "";
+        }
         return playerObj.getGameProfile().name();
     }
 
